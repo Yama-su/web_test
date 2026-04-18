@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知的反応炉 | 分野横断遊知実効生産サークル</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBMPlex+Mono:wght@300;400;600&family=Noto+Sans+JP:wght@300;500;700&family=Shippori+Mincho:wght@400;700&display=swap');
+
+        :root {
+            --paper-bg: #f8fafc;
+            --ink-black: #0f172a;
+            --blueprint-blue: #2563eb;
+            --alert-red: #e11d48;
+        }
+
+        body {
+            background-color: var(--paper-bg);
+            color: var(--ink-black);
+            font-family: 'Noto Sans JP', sans-serif;
+            background-image: radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        h1, h2, h3, .mincho {
+            font-family: 'Shippori Mincho', serif;
+        }
+
+        .mono { font-family: 'IBMPlex Mono', monospace; }
+
+        .blueprint-grid {
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            position: relative;
+        }
+
+        .blueprint-grid::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        .jukugo-badge {
+            display: inline-block;
+            font-family: 'Shippori Mincho', serif;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            padding: 0.2rem 0.5rem;
+            border: 1px solid currentColor;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--paper-bg); }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px;}
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="selection:bg-blue-100 selection:text-blue-900 opacity-0 transition-opacity duration-1000">
+
+    <!-- 左側のナビゲーションメニュー -->
+    <nav class="fixed top-0 left-0 h-full w-16 md:w-20 border-r border-slate-200 bg-white/80 backdrop-blur-md z-50 flex flex-col items-center py-6 overflow-y-auto" style="scrollbar-width: none;">
+        <div class="rotate-90 origin-center whitespace-nowrap font-bold tracking-widest text-[10px] md:text-xs uppercase text-blue-600 mt-16 mb-20 mono">
+            Saitama Univ. Circle
+        </div>
+        <div class="flex flex-col space-y-8 text-slate-400 mt-4">
+            <a href="#philosophy" title="サークル理念"><i data-lucide="lightbulb" class="w-5 h-5 hover:text-blue-600 transition"></i></a>
+            <a href="#activities" title="活動内容"><i data-lucide="activity" class="w-5 h-5 hover:text-blue-600 transition"></i></a>
+            <a href="#rules" title="サークル規則"><i data-lucide="file-check" class="w-5 h-5 hover:text-blue-600 transition"></i></a>
+            <a href="#records" title="活動記録"><i data-lucide="book-open" class="w-5 h-5 hover:text-blue-600 transition"></i></a>
+            <a href="#science" title="科学的メリット"><i data-lucide="brain" class="w-5 h-5 hover:text-blue-600 transition"></i></a>
+        </div>
+        <div class="mt-auto pt-6">
+            <a href="#contact" title="お問い合わせ" class="p-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition shadow-lg inline-block">
+                <i data-lucide="send" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="ml-16 md:ml-20">
+        <!-- ヘッダー -->
+        <header class="p-8 md:p-16 border-b border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-end bg-white">
+            <div>
+                <p class="mono text-xs text-blue-600 mb-2 uppercase tracking-widest font-bold">分野横断遊知実効生産サークル</p>
+                <h1 class="text-4xl md:text-6xl font-black tracking-tighter mb-4 text-slate-800">知的反応炉</h1>
+                <div class="mb-4 space-x-2">
+                    <span class="jukugo-badge text-slate-600 bg-slate-100">異分野融合</span>
+                    <span class="jukugo-badge text-slate-600 bg-slate-100">百家争鳴</span>
+                </div>
+                <p class="text-lg text-slate-500 font-light max-w-xl leading-relaxed">
+                    理系の数式と文系の言葉をぶつけ合う。埼玉大学のすべての学部を混ぜて、「面白いアイデア」を生み出すための実験室。
+                </p>
+            </div>
+            <div class="mt-8 md:mt-0 text-right hidden md:block">
+                <div class="inline-block border-2 border-slate-800 p-4 bg-yellow-50 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] rounded-lg">
+                    <p class="text-[10px] uppercase font-bold mb-1 text-slate-500">現在の参加学部</p>
+                    <p class="text-xl font-bold text-slate-800 mincho">理 / 工 / 経 / 教 / 教養</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. サークル理念 -->
+        <section id="philosophy" class="p-8 md:p-16 border-b border-slate-200 bg-slate-900 text-slate-100 relative overflow-hidden">
+            <div class="max-w-4xl relative z-10">
+                <div class="flex items-center mb-8">
+                    <span class="mono text-xs bg-blue-500 text-white px-2 py-1 mr-4 rounded-sm font-bold">01. PHILOSOPHY</span>
+                    <h2 class="text-3xl font-bold tracking-widest mincho">専門の勉強だけじゃ、もったいない。</h2>
+                </div>
+                <div class="space-y-6 font-light leading-loose text-slate-300">
+                    <p class="text-lg">
+                        大学にはいろいろな学部があるのに、自分の専門分野だけで完結していませんか？<br>
+                        就活や単位のための勉強に追われると、視野が狭くなってしまいます。<span class="text-blue-400 font-bold mincho">【専門狭窄】</span>
+                    </p>
+                    <div class="p-6 bg-slate-800 border-l-4 border-blue-500 rounded-r-lg my-8 relative">
+                        <div class="absolute -top-3 -right-2 transform rotate-12 opacity-20">
+                            <span class="text-6xl mincho font-black text-white">遊知</span>
+                        </div>
+                        <p class="text-xl mincho font-bold text-white mb-2">異分野の知識を混ぜて「遊ぶ」</p>
+                        <p class="text-sm">
+                            私たちは、埼玉大学が一つのキャンパスにまとまっている強みを活かします。経済学の考え方を教育問題に応用してみたり、物理学の法則で恋愛を語ってみたり。異なる知識を混ぜることで起こる「化学反応」を楽しむサークルです。<span class="text-blue-400 font-bold mincho">【流動変化】</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <i data-lucide="flask-conical" class="absolute -right-10 -bottom-10 w-80 h-80 text-slate-800 opacity-30"></i>
+        </section>
+
+        <!-- 2. サークル活動内容 -->
+        <section id="activities" class="p-8 md:p-16 border-b border-slate-200 bg-white">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-center mb-12">
+                    <span class="mono text-xs bg-slate-800 text-white px-2 py-1 mr-4 rounded-sm font-bold">02. ACTIVITIES</span>
+                    <h2 class="text-3xl font-bold mincho text-slate-800">何をするのか？</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="border-2 border-slate-200 p-6 rounded-xl bg-slate-50 hover:border-blue-300 transition duration-300">
+                        <span class="jukugo-badge text-blue-600 bg-blue-50 border-blue-200">思考漏洩</span>
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4 mt-2">
+                            <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800 mincho">1. 脳内メモ（日常）</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Discord上に自分専用のチャンネルを持ちます。読んだ本、ふと思った疑問、未完成のアイデアを自由に書き殴ります。整理しなくてOKです。
+                        </p>
+                    </div>
+                    <div class="border-2 border-slate-200 p-6 rounded-xl bg-slate-50 hover:border-blue-300 transition duration-300">
+                        <span class="jukugo-badge text-blue-600 bg-blue-50 border-blue-200">異能交差</span>
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4 mt-2">
+                            <i data-lucide="mic" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800 mincho">2. 週1回 10分発表</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            週に一度オンラインで集まり、今考えていることを軽く発表します。他のメンバーは違う学部の視点からツッコミやアイデアを足していきます。
+                        </p>
+                    </div>
+                    <div class="border-2 border-slate-200 p-6 rounded-xl bg-slate-50 hover:border-blue-300 transition duration-300">
+                        <span class="jukugo-badge text-blue-600 bg-blue-50 border-blue-200">外圧導入</span>
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4 mt-2">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800 mincho">3. 突撃インタビュー</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            面白い研究をしている教授や、他サークルに突撃して話を聞きます。サークル内に「外部からの刺激」をどんどん取り入れます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. サークル規則 -->
+        <section id="rules" class="p-8 md:p-16 border-b border-slate-200 blueprint-grid bg-white">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center mb-12">
+                    <span class="mono text-xs bg-red-500 text-white px-2 py-1 mr-4 rounded-sm font-bold">03. RULES</span>
+                    <h2 class="text-3xl font-bold mincho text-slate-800">少し変わったサークルのルール</h2>
+                </div>
+                
+                <div class="bg-white border-2 border-slate-800 rounded-2xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(15,23,42,1)]">
+                    <div class="p-6 md:p-8 border-b border-slate-200 flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-shrink-0 bg-red-100 text-red-600 w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl mincho">掟</div>
+                        <div>
+                            <span class="jukugo-badge text-red-600 bg-red-50 border-red-200">新陳代謝</span>
+                            <h4 class="font-bold mb-2 text-xl text-slate-800 mincho">14日間無言で、自動退室（キック）</h4>
+                            <p class="text-slate-600 leading-relaxed">
+                                Discordで14日間何も発言しないと、自動的にサークルから一度退室になります。<br>
+                                これは「幽霊部員」を作らず、常にアクティブな人だけが集まる場所にするためです。忙しい時は一度抜けて、また話したくなったら何度でも再入会できます。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-shrink-0 bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl mincho">入</div>
+                        <div>
+                            <span class="jukugo-badge text-blue-600 bg-blue-50 border-blue-200">脳内同期</span>
+                            <h4 class="font-bold mb-2 text-xl text-slate-800 mincho">入会は「15分のZoom雑談」から</h4>
+                            <p class="text-slate-600 leading-relaxed">
+                                選考ではありません。「今気になっていること」や「あなたの専攻の面白いところ」を少しだけ教えてもらう、歓迎の儀式です。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-6. 活動記録 (動的生成コンテナ) -->
+        <section id="records" class="p-8 md:p-16 border-b border-slate-200 bg-slate-50">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-center mb-12">
+                    <span class="mono text-xs bg-slate-800 text-white px-2 py-1 mr-4 rounded-sm font-bold">04. RECORDS</span>
+                    <h2 class="text-3xl font-bold mincho text-slate-800">思いつきを、価値あるものに育てる</h2>
+                </div>
+                <p class="mb-10 text-slate-600">日々のバラバラなメモを、そのまま終わらせずに形にするための仕組み（雑誌）を発行しています。<span class="text-blue-600 font-bold mincho text-sm ml-2">【実効生産】</span></p>
+                
+                <!-- ここにJavaScriptで記録データが自動生成されます -->
+                <div id="records-container" class="space-y-6">
+                    <!-- Javascriptが読み込まれるまでのプレースホルダー -->
+                    <p class="text-slate-400 text-center py-8">記録を読み込み中...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 脳科学やシステム科学に基づくメリット -->
+        <section id="science" class="p-8 md:p-16 border-b border-slate-200 blueprint-grid bg-slate-900 text-white">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-center mb-12">
+                    <span class="mono text-xs bg-blue-500 text-white px-2 py-1 mr-4 rounded-sm font-bold">05. SCIENTIFIC BASIS</span>
+                    <h2 class="text-3xl font-bold mincho">なぜ、このやり方が良いのか？</h2>
+                </div>
+                <p class="mb-12 text-slate-300">私たちの活動スタイルは、実は脳科学や複雑系の科学に基づいています。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700">
+                        <div class="text-blue-400 mb-4 flex justify-between items-start">
+                            <i data-lucide="brain-circuit" class="w-10 h-10"></i>
+                            <span class="jukugo-badge text-blue-300 border-blue-400/50">認知解放</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 mincho">頭の容量（ワーキングメモリ）を空ける</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            人間の頭が一度に覚えていられる情報量には限界があります。思いついたことをすぐDiscordに書き出すことで「覚えておかきゃ」という負担を減らし、脳をより深い思考やひらめきのために使うことができます。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700">
+                        <div class="text-blue-400 mb-4 flex justify-between items-start">
+                            <i data-lucide="network" class="w-10 h-10"></i>
+                            <span class="jukugo-badge text-blue-300 border-blue-400/50">局所解脱却</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 mincho">自分一人では出ない「ひらめき」</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            同じような知識を持つ人だけで話すと、アイデアは止まってしまいます。<span class="text-blue-300">【熱的死】</span><br>
+                            全く違う学部の人の視点が入ることで、凝り固まった考えが壊れ、予想外の新しいアイデアが生まれます。<span class="text-blue-300">【相転移】</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. お問い合わせ -->
+        <section id="contact" class="p-8 md:p-24 bg-blue-600 text-white text-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 flex items-center justify-center">
+                <span class="text-[12rem] font-black mincho whitespace-nowrap transform -rotate-12">遊知実効</span>
+            </div>
+            <div class="max-w-2xl mx-auto relative z-10">
+                <h2 class="text-4xl md:text-5xl font-black mb-6 mincho">一緒に、知識を混ぜてみませんか？</h2>
+                <p class="text-blue-100 mb-12 leading-relaxed text-lg">
+                    「こんなこと考えてるんだけど、誰かに聞いてほしい」<br>
+                    「自分の学部以外の話を聞いてみたい」<br>
+                    そんな、未完成な好奇心を持っている埼大生を歓迎します。
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <!-- X(Twitter)リンクの設定 -->
+                    <a href="https://x.com/K54766006" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-white text-blue-600 rounded-full font-bold hover:bg-slate-100 transition shadow-lg flex items-center justify-center">
+                        <i data-lucide="send" class="mr-2 w-5 h-5"></i> X(Twitter)を見る / DMを送る
+                    </a>
+                    <button class="px-8 py-4 bg-transparent border-2 border-white text-white rounded-full font-bold hover:bg-white/10 transition flex items-center justify-center">
+                        <i data-lucide="calendar" class="mr-2 w-5 h-5"></i> 面談（雑談）を予約する
+                    </button>
+                </div>
+                <p class="mt-8 text-xs text-blue-200">※学部・学年は問いません。</p>
+            </div>
+        </section>
+
+        <footer class="p-8 text-center text-sm text-slate-500 bg-slate-50 border-t border-slate-200">
+            <p class="font-bold mb-2 mincho">分野横断遊知実効生産サークル (Saitama Univ.)</p>
+            <p class="mono text-xs">Stay fresh, Keep changing.</p>
+        </footer>
+    </main>
+
+    <script>
+        // =========================================================================
+        // 【重要】サイト更新用データ
+        // 週刊・月間・年間が発行されたら、以下の情報を書き換えるだけでサイトが更新されます。
+        // （HTMLの難しいコードを探して編集する必要はありません）
+        // =========================================================================
+
+        const circleRecords = [
+            {
+                type: "weekly",
+                title: "週刊遊知（ウィークリー）",
+                badge: "渾沌抽出",
+                icon: "calendar",
+                colorClass: "text-blue-500",
+                description: "AIを使って、1週間のDiscordの書き込みから「今週、みんなが興味を持っていた話題」を要約してピックアップします。",
+                
+                // ↓ここを毎週更新する
+                latestDate: "Vol.1 (2026/04/18 更新)",
+                latestText: "今週は「学食のカレーに関するサンクコスト（経済学）」について激論が交わされ、無秩序な発言が目立ちました。",
+                link: "weekly.html" // 詳細ページのURL
+            },
+            {
+                type: "monthly",
+                title: "月間游知（マンスリー）",
+                badge: "思考蒸留",
+                icon: "book-open",
+                colorClass: "text-blue-600",
+                description: "みんなの議論が深まったテーマや、インタビューの記録を「特集記事」として綺麗にまとめます。未完成だったアイデアが形になる瞬間です。",
+                
+                // ↓ここを毎月更新する
+                latestDate: "2026年4月号 (準備中)",
+                latestText: "特集：「越境のプロトコル」〜理系と文系がいかにして互いの専門用語を誤読し、新しい意味を捏造したか〜（近日公開予定）",
+                link: "monthly.html" // 詳細ページのURL
+            },
+            {
+                type: "yearly",
+                title: "年刊游知（アニュアル）",
+                badge: "知識地層",
+                icon: "layers",
+                colorClass: "text-blue-700",
+                description: "失敗してボツになったアイデアも含め、1年間サークルがどんなことを考えてきたかをまとめた「歴史本」です。次の年の後輩たちのヒントになります。",
+                
+                // ↓ここを毎年更新する
+                latestDate: "創刊号 (2026年度版 予定)",
+                latestText: "2026年4月、知的反応炉システム起動。1年後の発行に向けて、現在知識の地層を形成中。",
+                link: "yearly.html" // 詳細ページのURL
+            }
+        ];
+
+        // =========================================================================
+        // 描画・UI用スクリプト（ここは触らなくてOK）
+        // =========================================================================
+        
+        function renderRecords() {
+            const container = document.getElementById('records-container');
+            container.innerHTML = ''; // プレースホルダーをクリア
+
+            circleRecords.forEach(record => {
+                const cardHTML = `
+                    <div class="bg-white p-6 md:p-8 border border-slate-200 rounded-xl flex flex-col md:flex-row gap-6 items-start hover:shadow-lg transition duration-300">
+                        <div class="w-16 h-16 bg-blue-50 ${record.colorClass} rounded-lg flex items-center justify-center flex-shrink-0 flex-col">
+                            <span class="text-[10px] font-bold mincho text-blue-600 mb-1">${record.badge}</span>
+                            <i data-lucide="${record.icon}" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex-1 w-full flex flex-col h-full">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2 text-slate-800 mincho">${record.title}</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4">${record.description}</p>
+                                
+                                <!-- 動的更新エリア -->
+                                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 relative mb-4">
+                                    <span class="absolute -top-3 left-4 bg-slate-800 text-white text-[10px] font-bold px-2 py-1 rounded mono">最新のアーカイブ</span>
+                                    <div class="flex justify-between items-end mb-2 mt-1">
+                                        <span class="text-xs font-bold text-slate-500">${record.latestDate}</span>
+                                    </div>
+                                    <p class="text-sm text-slate-700 font-medium leading-relaxed">${record.latestText}</p>
+                                </div>
+                            </div>
+                            <div class="mt-auto pt-2 text-right">
+                                <a href="${record.link}" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 transition group">
+                                    詳細を読む <i data-lucide="arrow-right" class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHTML;
+            });
+
+            // 新しく追加されたDOMに対してアイコンを再描画
+            lucide.createIcons();
+        }
+
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ページ読み込み時に実行
+        window.onload = () => { 
+            renderRecords();
+            document.body.style.opacity = '1'; 
+        };
+    </script>
+</body>
+</html>
